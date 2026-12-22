@@ -1,0 +1,214 @@
+version: "v0.4"
+project:
+  name: Isolating least Mersenne divisors at quadratic exponents
+  description: >-
+    Every prime factor of 2^p−1 at a prime value p of 2n²+82n+39
+    is at least 10p+1. A quintic substitution certifies divisibility
+    whenever 10p+1 is prime. On subprogressions an arbitrary finite
+    list of other indices can have distinct large proper prime divisors
+    while p and 10p+1 remain jointly admissible.
+  authors: [Ranbaixin]
+  responsible_maintainers: [Ranbaixin]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A07, 11A41]
+sources:
+  - title: Isolating least Mersenne divisors at quadratic exponents
+    type: original-proof
+    authors: [Ranbaixin]
+    relationship: other
+    location: PAPER.md, Sections 1 to 4
+    note: The quintic substitution and progression argument are the focus. No priority claim is made for classical congruences or the tabulated example.
+  - title: OEIS A217620
+    type: sequence
+    authors: [Vincenzo Librandi]
+    id: https://oeis.org/A217620
+    relationship: background
+    note: The conjecture asks for compositeness at every prime value. The comments include the square identity.
+  - title: OEIS A188133
+    type: sequence
+    authors: [M. F. Hasler]
+    id: https://oeis.org/A188133
+    location: https://oeis.org/A188133/b188133.txt
+    contributors:
+      - name: Amiram Eldar
+        role: table contributor
+    relationship: background
+    note: The extended table already lists 41539 at position 69. We verify the example and its minimality independently.
+  - title: Modular restrictions on Mersenne divisors
+    type: expository note
+    authors: [Chris Caldwell]
+    id: https://t5k.org/notes/proofs/MerDiv.html
+    relationship: background
+    note: Classical restrictions on factors of Mersenne numbers of prime exponent.
+  - title: Schinzel's Hypothesis H
+    type: conjecture
+    id: https://t5k.org/glossary/page.php?sort=HypothesisH
+    relationship: background
+    note: Used only in a conditional discussion in Section 4, outside all Lean statements.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/665980ab675a69edf190d5af63ae225f23e0d5f9/statements/oeis-a217620.lean
+    relationship: independent
+    note: PR 15423 states the universal conjecture. The present declarations prove factor restrictions and subfamily results and use no code from this file.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/f843b8eeec9fad0ce7c0398c3403109f4a62fdd2/statements/oeis-a217620.lean
+    relationship: independent
+    note: PR 53240 records the universal statement with the zero-based convention. The same convention is used here with fresh definitions.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/4db957bd3d982f2cc238da8b143b7f0978c3b082/reductions/oeis-a217620.R1.lean
+    relationship: independent
+    note: PR 158104 checks n through 38 and partitions the remainder by parity. This project handles arbitrary prime inputs and proves a quintic criterion without that reduction.
+  - id: https://isa-afp.org/entries/Mersenne_Primes.html
+    relationship: independent
+    note: Manuel Eberl's Isabelle formalization includes general facts on Mersenne divisors and a Lucas–Lehmer test. Our proofs are independent and specialize to a quadratic exponent family.
+status:
+  scope: Thirteen declarations for Propositions 1, 2 and 6, Theorems 3 and 4 and Corollaries 5 and 7 in PAPER.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: QuadraticMersenne.prime_residue
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.factor_restrictions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.factor_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.composite_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.sharp_example
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.quintic_divisor
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.quintic_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.admissibleF
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.prescribe
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.quintic_prescribe
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.quintic_isolation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.degree_obstruction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: QuadraticMersenne.quintic_degree
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3 Astra (max)"]
+      tool_setup: Lean 4.35.0, pinned Mathlib and offline integer computations.
+  notes: >-
+    Codex developed the proofs and formalization from project notes
+    under Ranbaixin's direction, prepared the text, and ran local checks.
+    A separate Codex session performed the FLINT computation in Section 5.
+fidelity:
+  divergences: >-
+    The conjecture for every prime value remains open here. The formalized
+    degree restriction concerns fixed rational-function certificates.
+    The irreducibility argument, the verification of the polynomial
+    certificate over the rationals for this specific substitution, the
+    conditional infinitude discussion and the numerical illustration
+    in Sections 4 and 5 are outside the thirteen Lean targets.
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate OpenAI Codex agent checked the mathematical argument,
+    the statement correspondence, the limits of the claims and the prior
+    work disclosures. Offline verification used the six Comparator kernels
+    and an axiom audit on the solution. The challenge module is a separate
+    statement template. No human peer review is claimed.
+alignment:
+  namespace: QuadraticMersenne
+  statements:
+    - source: PAPER.md, Proposition 1
+      lean: QuadraticMersenne.prime_residue
+      module: Solution
+      status: proved
+    - source: PAPER.md, Proposition 1
+      lean: QuadraticMersenne.factor_restrictions
+      module: Solution
+      status: proved
+    - source: PAPER.md, Proposition 2
+      lean: QuadraticMersenne.factor_iff
+      module: Solution
+      status: proved
+    - source: PAPER.md, Proposition 2
+      lean: QuadraticMersenne.composite_iff
+      module: Solution
+      status: proved
+    - source: PAPER.md, Proposition 1
+      lean: QuadraticMersenne.sharp_example
+      module: Solution
+      status: proved
+    - source: PAPER.md, Theorem 3
+      lean: QuadraticMersenne.quintic_divisor
+      module: Solution
+      status: proved
+    - source: PAPER.md, Theorem 3
+      lean: QuadraticMersenne.quintic_sharp
+      module: Solution
+      status: proved
+    - source: PAPER.md, Theorem 3
+      lean: QuadraticMersenne.admissibleF
+      module: Solution
+      status: proved
+    - source: PAPER.md, Theorem 4
+      lean: QuadraticMersenne.prescribe
+      module: Solution
+      status: proved
+    - source: PAPER.md, Corollary 5
+      lean: QuadraticMersenne.quintic_prescribe
+      module: Solution
+      status: proved
+    - source: PAPER.md, Corollary 5
+      lean: QuadraticMersenne.quintic_isolation
+      module: Solution
+      status: proved
+    - source: PAPER.md, Proposition 6
+      lean: QuadraticMersenne.degree_obstruction
+      module: Solution
+      status: proved
+    - source: PAPER.md, Corollary 7
+      lean: QuadraticMersenne.quintic_degree
+      module: Solution
+      status: proved

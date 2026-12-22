@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuadraticMersenne.prime_residue",
+    "QuadraticMersenne.factor_restrictions",
+    "QuadraticMersenne.factor_iff",
+    "QuadraticMersenne.composite_iff",
+    "QuadraticMersenne.sharp_example",
+    "QuadraticMersenne.quintic_divisor",
+    "QuadraticMersenne.quintic_sharp",
+    "QuadraticMersenne.admissibleF",
+    "QuadraticMersenne.prescribe",
+    "QuadraticMersenne.quintic_prescribe",
+    "QuadraticMersenne.quintic_isolation",
+    "QuadraticMersenne.degree_obstruction",
+    "QuadraticMersenne.quintic_degree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
