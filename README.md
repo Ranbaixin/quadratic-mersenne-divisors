@@ -2,6 +2,8 @@
 
 For prime $p=2n^2+82n+39$, every prime divisor of $2^p-1$ is at least $10p+1$. We construct a quintic substitution $n=N(t)$ for which primality of $10p+1$ guarantees that it divides $2^p-1$. Every other candidate $2kp+1$ in a prescribed finite range of positive indices can be made composite on a single progression while no prime divides the product $p(10p+1)$ throughout that progression.
 
+A fixed rational-function certificate for an $m$-th root of $2$ modulo a polynomial $D$ over $\mathbb{Q}$, with denominator coprime to $D$, forces $m \mid \deg D$. In particular, a fifth-root certificate of this kind modulo $5Y^2-8014$ forces $5 \mid \deg Y$. This necessary condition applies to such certificates only.
+
 The [paper](PAPER.md) states the hypotheses and proves the assertions. The [OEIS A217620 conjecture](https://oeis.org/A217620) about compositeness for **every** prime value remains open here. Admissibility is a local condition. The conclusion about infinitely many simultaneous prime values in Section 4 depends on Schinzel's Hypothesis H.
 
 ## Formal results
@@ -40,3 +42,9 @@ lake comparator --config comparator.json --paranoid
 The factor restrictions start from the [classical Mersenne congruences](https://t5k.org/notes/proofs/MerDiv.html). The exponent 41539 also occurs in the [A188133 data](https://oeis.org/A188133/b188133.txt). [Manuel Eberl's Isabelle development](https://isa-afp.org/entries/Mersenne_Primes.html) covers general Mersenne theory and the Lucas–Lehmer test. The Open Math Agents project includes statement PRs [15423](https://github.com/lefttosolve2/open-math-agents/blob/665980ab675a69edf190d5af63ae225f23e0d5f9/statements/oeis-a217620.lean) and [53240](https://github.com/lefttosolve2/open-math-agents/blob/f843b8eeec9fad0ce7c0398c3403109f4a62fdd2/statements/oeis-a217620.lean) and a [reduction](https://github.com/lefttosolve2/open-math-agents/blob/4db957bd3d982f2cc238da8b143b7f0978c3b082/reductions/oeis-a217620.R1.lean) that checks indices through 38 and splits the remaining indices by parity. This project imports only Mathlib. Its proofs were written independently. See the [metadata](formalization.yaml) for the fixed versions.
 
 Ranbaixin is the author and responsible maintainer. OpenAI Codex (GPT-6.3 Astra, max) developed the argument and Lean proofs from earlier project notes and prepared this draft. A separate Codex session checked the numerical illustration in Section 5. No human peer review is claimed. The repository uses the [Apache 2.0 license](LICENSE).
+
+## Palomar review
+
+This clarification refers to [the reviewed commit](https://github.com/Ranbaixin/quadratic-mersenne-divisors/tree/2833ff8603706dc839baa7be6410e6af056644d3). The Lean proofs and submission metadata are unchanged.
+
+[The two degree statements at the reviewed commit](https://github.com/Ranbaixin/quadratic-mersenne-divisors/blob/2833ff8603706dc839baa7be6410e6af056644d3/Challenge.lean#L139-L149) are now included in the summary above.
